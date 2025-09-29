@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roast Me Test</title>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { height: 100%; overflow: hidden; font-family: 'Montserrat', sans-serif; }
+
+    body {
+        background: linear-gradient(270deg, #ff6a88, #ff99ac, #c6ffdd, #fbd786, #f7797d);
+        background-size: 1000% 1000%;
+        animation: gradientBG 25s ease infinite;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+    }
+
+    @keyframes gradientBG {
+        0% {background-position:0% 50%;}
+        50% {background-position:100% 50%;}
+        100% {background-position:0% 50%;}
+    }
+
+    .container {
+        background: linear-gradient(135deg, #2b2b2b, #4b1f4a, #1b2f3a);
+        border-radius: 25px;
+        width: 100%;
+        max-width: 650px;
+        height: 80vh;
+        padding: 30px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        overflow-y: auto;
+        color: #fff;
+        text-align: center;
+        position: relative;
+        animation: testBG 15s ease infinite;
+        background-size: 400% 400%;
+    }
+
+    @keyframes testBG {
+        0% {background-position:0% 50%;}
+        50% {background-position:100% 50%;}
+        100% {background-position:0% 50%;}
+    }
+
+    h1 {
+        margin-bottom: 20px;
+        font-size: 26px;
+        animation: slideDown 1s ease;
+    }
+
+    .question {
+        margin: 20px 0;
+        text-align: left;
+        font-weight: 500;
+        font-size: 16px;
+    }
+
+    label {
+        display: block;
+        margin: 8px 0;
+        cursor: pointer;
+        transition: transform 0.2s;
+        font-size: 15px;
+    }
+
+    label:hover {
+        transform: scale(1.05);
+    }
+
+    input[type="radio"] {
+        margin-right: 10px;
+    }
+
+    button {
+        margin-top: 20px;
+        padding: 12px 25px;
+        border: none;
+        background: #ff3b2e;
+        color: white;
+        font-size: 16px;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: all 0.3s;
+    }
+
+    button:hover {
+        background: #ff6f61;
+        transform: scale(1.05);
+    }
+
+    .result {
+        margin-top: 25px;
+        font-weight: bold;
+        font-size: 18px;
+        opacity: 0;
+        animation: fadeIn 1s forwards;
+        text-align: left;
+        line-height: 1.6;
+    }
+
+    @keyframes fadeIn {
+        to { opacity: 1; }
+    }
+
+    @keyframes slideDown {
+        from { transform: translateY(-20px); opacity: 0; }
+        to { transform: translateY(0); opacity: 1; }
+    }
+</style>
+</head>
+<body>
+<div class="container">
+    <h1>Roast Me Test 🔥</h1>
+    <form id="roastForm">
+        <div class="question">
+            <p>1. ¿Qué es lo que más temes en la vida?</p>
+            <label><input type="radio" name="q1" value="a"> Perderme a mí mismo</label>
+            <label><input type="radio" name="q1" value="b"> No cumplir mis sueños</label>
+            <label><input type="radio" name="q1" value="c"> Quedarme solo</label>
+            <label><input type="radio" name="q1" value="d"> Ser olvidado</label>
+        </div>
+        <div class="question">
+            <p>2. ¿Cómo reaccionas ante los desafíos?</p>
+            <label><input type="radio" name="q2" value="a"> Lo enfrento aunque duela</label>
+            <label><input type="radio" name="q2" value="b"> Me retiro silenciosamente</label>
+            <label><input type="radio" name="q2" value="c"> Busco ayuda de otros</label>
+            <label><input type="radio" name="q2" value="d"> Intento ignorarlo hasta que desaparezca</label>
+        </div>
+        <div class="question">
+            <p>3. ¿Qué dirías que te define más?</p>
+            <label><input type="radio" name="q3" value="a"> La curiosidad</label>
+            <label><input type="radio" name="q3" value="b"> La paciencia</label>
+            <label><input type="radio" name="q3" value="c"> La impulsividad</label>
+            <label><input type="radio" name="q3" value="d"> La resiliencia</label>
+        </div>
+        <div class="question">
+            <p>4. ¿Cómo manejas tus errores?</p>
+            <label><input type="radio" name="q4" value="a"> Reflexiono y aprendo</label>
+            <label><input type="radio" name="q4" value="b"> Me culpo demasiado</label>
+            <label><input type="radio" name="q4" value="c"> Lo olvido rápidamente</label>
+            <label><input type="radio" name="q4" value="d"> Los justifico con excusas</label>
+        </div>
+        <div class="question">
+            <p>5. ¿Qué te gustaría que los demás recordaran de ti?</p>
+            <label><input type="radio" name="q5" value="a"> Mi honestidad</label>
+            <label><input type="radio" name="q5" value="b"> Mi creatividad</label>
+            <label><input type="radio" name="q5" value="c"> Mi humor</label>
+            <label><input type="radio" name="q5" value="d"> Mi fortaleza</label>
+        </div>
+        <button type="submit">Ver Roast 🔥</button>
+    </form>
+    <div class="result" id="result"></div>
+</div>
+
+<script>
+const form = document.getElementById('roastForm');
+const resultDiv = document.getElementById('result');
+
+form.addEventListener('submit', function(e){
+    e.preventDefault();
+
+    let roast = "💭 Reflexiona sobre esto:\n\n";
+    
+    roast += "Tus miedos parecen más grandes de lo que realmente son, y aun así caminas como si todo fuera ligero.\n";
+    roast += "A veces enfrentas la vida con valor, otras con la indiferencia de quien finge conocerla demasiado.\n";
+    roast += "Lo que te define rara vez se ve por fuera, pero deja rastros de tu personalidad que pocos comprenden.\n";
+    roast += "Tus errores hablan más de ti que tus victorias, y aun así pretendes que nada los toque.\n";
+    roast += "Y al final, quieres que te recuerden de cierta manera, aunque la memoria de los demás siempre sea más corta que tus expectativas.\n";
+    
+    resultDiv.textContent = roast;
+    resultDiv.scrollIntoView({behavior:"smooth"});
+});
+</script>
+</body>
+</html>
